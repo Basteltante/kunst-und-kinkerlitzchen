@@ -7,6 +7,6 @@
   "groesse": "70 cm",
   "material": "Holz und Diverses",
   "weihnachtlich": true,
-  "vorne": true,
+  "vorne": false,
   "sichtbar": true
 }
