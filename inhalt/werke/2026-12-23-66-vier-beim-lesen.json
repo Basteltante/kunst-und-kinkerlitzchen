@@ -1,5 +1,5 @@
 {
-  "titel": "Vier beim Lesen",
+  "titel": "Lustige Musikanten",
   "fotos": [
     "/bilder/vier-beim-lesen.jpg"
   ],
@@ -7,6 +7,6 @@
   "groesse": "",
   "material": "Drahtpapier, Papier, Holz",
   "weihnachtlich": false,
-  "vorne": false,
+  "vorne": true,
   "sichtbar": true
 }
