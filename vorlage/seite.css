@@ -1,0 +1,139 @@
+@font-face{font-family:"Life Savers";font-weight:700;src:url(schriften/life-savers-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Life Savers";font-weight:800;src:url(schriften/life-savers-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(schriften/alegreya-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(schriften/alegreya-sans-latin-700-normal.woff2) format("woff2");font-display:swap}
+
+/* Schlicht: Putzwand und Schnur. Weihnachten: grüner Samt und Kerzenlicht. */
+:root{
+  color-scheme:light;
+  --grund:#f2f4f2;--flaeche:#fff;--tinte:#1c2925;--leise:#54625c;--linie:#87948e;
+  --knopf:#0f5241;--auf-knopf:#fff;--schnur:#a57d49;--schnur-hell:#cdaa78;--schein:none;
+  --rand:clamp(1.1rem,4vw,3.5rem);
+}
+.xmas{
+  color-scheme:dark;
+  --grund:#0d372c;--flaeche:#134537;--tinte:#fbf3e4;--leise:#c5d3c8;--linie:#7fa090;
+  --knopf:#f0bd62;--auf-knopf:#2b1c05;--schnur:#b98f57;--schnur-hell:#e6c694;
+  --schein:radial-gradient(60rem 34rem at 50% 8rem,#8a5a1e70,transparent 70%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--schein) no-repeat,var(--grund);color:var(--tinte);font:400 1.125rem/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,.marke{font-family:"Life Savers",Georgia,serif;font-weight:800;line-height:1.05;text-wrap:balance}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--schnur-hell);outline-offset:3px}
+html:not(.xmas) :focus-visible{outline-color:var(--knopf)}
+html:not(.xmas) .nur-xmas,.xmas .nur-sonst,[hidden]{display:none!important}
+
+header,footer{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between;align-items:center;padding:1rem var(--rand)}
+header nav,footer nav{display:flex;gap:1.4rem}
+header a,footer a{display:inline-block;padding:.5rem 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.marke{font-size:1.25rem}
+header nav{margin-left:auto}
+body:has(.auftakt) .marke{display:none}
+
+.auftakt{text-align:center;padding-top:clamp(.5rem,3vw,2rem)}
+.auftakt h1{font-size:clamp(2.7rem,9.5vw,7rem);padding:0 var(--rand)}
+.und{color:var(--schnur)}
+.xmas .und{color:var(--schnur-hell)}
+.auftakt>p{font-size:clamp(1.15rem,2.2vw,1.45rem);margin:.9rem auto 0;padding:0 var(--rand);max-width:34em;text-wrap:balance}
+
+.auftakt>.auftrag{margin-top:.5rem;max-width:38em}
+.auftrag a{white-space:nowrap;font-weight:700;color:var(--knopf)}
+
+/* Die Leine: --d ist der Durchhang, --f sein Anteil an der Stelle des Fotos */
+.leine{--d:clamp(38px,6vw,84px);position:relative;margin-top:clamp(1.6rem,4vw,3rem)}
+.leine svg{position:absolute;inset:0 0 auto;width:100%;height:var(--d);overflow:visible}
+.leine path{fill:none;vector-effect:non-scaling-stroke;stroke-width:5}
+.s1{stroke:var(--schnur)}
+.s2{stroke:var(--schnur-hell);stroke-dasharray:4 5}
+.leine ul{display:grid;grid-template-columns:repeat(5,1fr);align-items:start}
+.leine li{padding-top:calc(var(--d)*var(--f));display:flex;justify-content:center}
+.leine li:nth-child(1),.leine li:nth-child(5){--f:.36}
+.leine li:nth-child(2),.leine li:nth-child(4){--f:.84}
+.leine li:nth-child(3){--f:1}
+.leine a{position:relative;display:block;width:76%;padding-top:34px;transform-origin:50% 0;transform:rotate(var(--n));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.leine li:nth-child(odd) a{--n:-1.4deg}
+.leine li:nth-child(even) a{--n:1.2deg}
+.leine a:hover{transform:rotate(calc(var(--n)*-1.6))}
+.leine a::before{content:"";position:absolute;top:0;left:calc(50% - 1.5px);width:3px;height:36px;background:var(--schnur)}
+.leine a::after{content:"";position:absolute;top:-6px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--schnur)}
+.xmas .leine a::after{background:#c5323a}
+.leine img{display:block;width:100%;height:auto;background:var(--flaeche);border:6px solid #fff;box-shadow:0 10px 24px #0b1f1833}
+
+section{scroll-margin-top:1rem}
+#galerie{padding:clamp(3.5rem,8vw,6.5rem) var(--rand) 0}
+h2{font-size:clamp(2.1rem,5vw,3.4rem)}
+.filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 2rem}
+.filter button{min-height:44px;padding:.3rem 1.05rem;border:1.5px solid var(--linie);border-radius:99px;background:none}
+.filter button:hover{border-color:var(--tinte)}
+.filter [aria-pressed=true]{background:var(--knopf);border-color:var(--knopf);color:var(--auf-knopf);font-weight:700}
+
+.bereichstext{max-width:42em;margin:-.6rem 0 1.8rem;font-size:1.2rem}
+
+/* Reihen gleicher Höhe, ohne die Fotos zu beschneiden */
+.werke{--h:290px;display:flex;flex-wrap:wrap;gap:2rem 1.25rem}
+.werke::after{content:"";flex:1e5 0 0}
+.werk{flex:var(--r) 1 calc(var(--r)*var(--h));min-width:0;max-width:calc(var(--r)*var(--h)*1.55)}
+.werk a{position:relative;display:block;overflow:hidden;background:var(--flaeche)}
+.werk img{display:block;width:100%;height:auto;transition:transform .6s ease}
+.werk a:hover img{transform:scale(1.03)}
+.werk h3{font-size:1.125rem;line-height:1.25;margin-top:.6rem}
+.werk p{color:var(--leise);font-size:1rem;line-height:1.35;margin-top:.1rem}
+.anzahl{position:absolute;right:.6rem;bottom:.6rem;padding:.1rem .6rem;border-radius:99px;background:#10201bd9;color:#fff;font-size:.95rem}
+
+#kontakt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2rem clamp(2rem,7vw,6rem);margin-top:clamp(4rem,9vw,7rem);padding:clamp(2.5rem,6vw,5rem) var(--rand);background:var(--flaeche)}
+#kontakt h2+p{margin:1rem 0;max-width:26em}
+.mail{font-size:1.3rem;font-weight:700;overflow-wrap:anywhere}
+form{display:grid;gap:1.1rem;max-width:36rem}
+label{display:grid;gap:.3rem;font-weight:700}
+label small{font-size:1rem;font-weight:400}
+label:has(small){display:block}
+label:has(small) input{margin-top:.3rem}
+input,textarea{width:100%;padding:.7rem .8rem;font-weight:400;background:var(--grund);border:1.5px solid var(--linie);border-radius:6px}
+textarea{resize:vertical}
+form button,.fragen{justify-self:start;min-height:48px;padding:.6rem 1.5rem;border:0;border-radius:99px;background:var(--knopf);color:var(--auf-knopf);font-weight:700}
+form button:hover,.fragen:hover{filter:brightness(1.12)}
+form button:disabled{opacity:.6;cursor:progress}
+.hinweis{color:var(--leise);font-size:1rem}
+.meldung:empty{display:none}
+.meldung{font-weight:700}
+
+.text{max-width:42rem;padding:2rem var(--rand) 5rem}
+.text h1{font-size:clamp(2.3rem,7vw,3.6rem);margin-bottom:1.5rem}
+.text h2{font-size:1.6rem;margin:2rem 0 .4rem}
+.text p+p{margin-top:.8rem}
+
+dialog{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#0b1512f7;color:#fff;overflow:hidden}
+dialog[open]{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+dialog::backdrop{background:#0b1512}
+dialog img{grid-area:1/1;width:100%;height:100%;object-fit:contain;padding:3.6rem clamp(0rem,6vw,5.5rem) .5rem;touch-action:pan-y pinch-zoom}
+dialog>button{position:absolute;z-index:1;width:48px;height:48px;border:0;border-radius:50%;background:#0b1512b3;font-size:2rem;line-height:1;color:#fff}
+dialog>button:hover{background:#2a3b35}
+.zu{top:.5rem;right:.7rem}
+.vor{left:.5rem;top:45%}
+.weiter{right:.5rem;top:45%}
+.legende{display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;align-items:center;padding:.9rem var(--rand) 1.3rem}
+.legende h3{font-size:1.3rem;line-height:1.2}
+.legende p{color:#cfdad4}
+.fragen{background:#f0bd62;color:#2b1c05}
+
+@media(max-width:760px){#kontakt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .leine ul{grid-template-columns:repeat(3,1fr)}
+  .leine li:nth-child(n+4){display:none}
+  .leine li:nth-child(1),.leine li:nth-child(3){--f:.556}
+  .leine li:nth-child(2){--f:1}
+  .leine a{width:86%;padding-top:24px}
+  .leine a::before{height:26px}
+  .leine img{border-width:4px}
+  .werke{--h:122px;gap:1.4rem .8rem}
+  .werk{max-width:calc(var(--r)*var(--h)*2.2)}
+  .werk h3{font-size:1.05rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

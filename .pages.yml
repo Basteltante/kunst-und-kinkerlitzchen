@@ -1,0 +1,123 @@
+media:
+  input: bilder
+  output: /bilder
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: werke
+    label: Meine Werke
+    type: collection
+    path: inhalt/werke
+    format: json
+    filename: '{year}-{month}-{day}-{hour}{minute}-{primary}.json'
+    create:
+      label: Neues Werk
+    view:
+      primary: titel
+      fields: [fotos, titel, bereich, sichtbar]
+      sort: [titel, bereich, name]
+      search: [titel, bereich, material]
+      default:
+        sort: name
+        order: desc
+    fields:
+      - name: titel
+        label: Titel
+        type: string
+        required: true
+      - name: fotos
+        label: Fotos
+        description: Das erste Foto erscheint in der Galerie, weitere beim Antippen.
+        type: image
+        options:
+          multiple: true
+      - name: bereich
+        label: Bereich
+        type: select
+        required: true
+        default: Drahtpapier
+        options:
+          values: [Drahtpapier, Geschenkumschläge, Wichtel, Fensterdeko, Kerzen, Filz, Und mehr]
+      - name: groesse
+        label: Größe
+        description: 'Zum Beispiel: 18 cm hoch. Leer lassen, wenn nichts dastehen soll.'
+        type: string
+      - name: material
+        label: Material
+        type: string
+      - name: weihnachtlich
+        label: Weihnachtlich
+        description: Steht in der Weihnachtszeit vorne und ist sonst nur unter „Weihnachten“ zu sehen.
+        type: boolean
+        default: false
+      - name: vorne
+        label: Ganz vorne zeigen
+        description: Die ersten fünf davon hängen oben an der Schnur.
+        type: boolean
+        default: false
+      - name: sichtbar
+        label: Auf der Seite sichtbar
+        type: boolean
+        default: true
+
+  - name: einstellungen
+    label: Einstellungen
+    type: file
+    path: inhalt/einstellungen.json
+    format: json
+    fields:
+      - name: name
+        label: Name der Seite
+        type: string
+        required: true
+      - name: leitsatz
+        label: Satz unter dem Namen
+        type: text
+      - name: auftrag
+        label: Text zu Auftragsarbeiten
+        description: Steht über der Girlande. Leer lassen, wenn du gerade keine Aufträge annimmst.
+        type: text
+      - name: email
+        label: Öffentliche E-Mail-Adresse
+        type: string
+        required: true
+      - name: bereich_texte
+        label: Texte zu den Bereichen
+        description: Stehen unter den Knöpfen, wenn ein Bereich ausgewählt ist.
+        type: object
+        list: true
+        fields:
+          - name: bereich
+            label: Bereich
+            type: select
+            required: true
+            options:
+              values: [Drahtpapier, Geschenkumschläge, Wichtel, Fensterdeko, Kerzen, Filz, Und mehr]
+          - name: text
+            label: Text
+            type: text
+      - name: saison
+        label: Weihnachtslook
+        type: select
+        default: automatisch
+        options:
+          values: [automatisch, immer an, immer aus]
+      - name: saison_von
+        label: Weihnachtslook ab (Monat-Tag)
+        type: string
+      - name: saison_bis
+        label: Weihnachtslook bis (Monat-Tag)
+        type: string
+      - name: formular_schluessel
+        label: Schlüssel für das Kontaktformular (Web3Forms)
+        description: Solange das Feld leer ist, öffnet das Formular das E-Mail-Programm der Besucher.
+        type: string
+      - name: impressum
+        label: Impressum
+        description: Name und Anschrift. Solange das Feld leer ist, gibt es keine Impressum-Seite.
+        type: text

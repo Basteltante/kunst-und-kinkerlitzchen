@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITEL}}</title>
+{{KOPF}}
+<script>
+(function (s) {
+  // Vorschau: ?saison=weihnachten oder ?saison=schlicht
+  var t = new Date(), h = ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+  var an = s[1] <= s[2] ? h >= s[1] && h <= s[2] : h >= s[1] || h <= s[2];
+  if (s[0] === 'immer an') an = true;
+  if (s[0] === 'immer aus') an = false;
+  var v = /[?&]saison=(weihnachten|schlicht)/.exec(location.search);
+  if (v) an = v[1] === 'weihnachten';
+  document.documentElement.className = an ? 'xmas' : '';
+})({{SAISON}});
+</script>
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="preload" href="schriften/life-savers-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="seite.css">
+</head>
+<body>
+<header><a class="marke" href="./">{{NAME}}</a><nav><a href="./#galerie">Galerie</a><a href="./#kontakt">Kontakt</a></nav></header>
+<main>
+{{INHALT}}
+</main>
+<footer><span>{{NAME}}</span><nav>{{IMPRESSUM}}<a href="datenschutz.html">Datenschutz</a></nav></footer>
+{{SKRIPT}}
+</body>
+</html>
