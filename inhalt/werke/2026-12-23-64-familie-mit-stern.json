@@ -7,6 +7,6 @@
   "groesse": "",
   "material": "Drahtpapier, Papier, Holz",
   "weihnachtlich": false,
-  "vorne": false,
+  "vorne": true,
   "sichtbar": true
 }
