@@ -7,6 +7,6 @@
   "groesse": "",
   "material": "Drahtpapier, Notenpapier",
   "weihnachtlich": true,
-  "vorne": true,
+  "vorne": false,
   "sichtbar": true
 }
