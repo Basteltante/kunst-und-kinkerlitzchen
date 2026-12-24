@@ -188,7 +188,7 @@ def main():
 </section>
 <section id="kontakt" aria-labelledby="k">
 <div><h2 id="k">Schreib mir</h2>
-<p>Dir gefällt ein Stück, oder du hast ein eigenes Motiv im Kopf? Ich freue mich über deine Nachricht.</p>
+<p>Dir gefällt ein Stück, oder du wünschst dir ein eigenes Motiv aus Drahtpapier? Ich freue mich über deine Nachricht.</p>
 <p><a class="mail" href="mailto:{mail}">{mail}</a></p></div>
 <form action="mailto:{mail}" method="post" enctype="text/plain" data-schluessel="{e(schluessel)}">
 <label>Dein Name<input name="name" autocomplete="name" required></label>
