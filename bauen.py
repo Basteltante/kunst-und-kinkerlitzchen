@@ -17,7 +17,9 @@ except ImportError:
 WURZEL = Path(__file__).parent
 ZIEL = WURZEL / "_site"
 BREITEN = (480, 960, 1600)
-BEREICHE = ["Drahtpapier", "Geschenkumschläge", "Wichtel", "Fensterdeko", "Kerzen", "Filz", "Und mehr"]
+BEREICHE = ["Drahtpapier", "Geschenkumschläge", "Wichtel", "Fensterdeko", "Kerzen", "Filz", "Handgefertigter Schmuck", "Design aus Beton", "Und mehr"]
+# Bereiche mit eigener Seite: Bereich -> (Datei, Name im Menü)
+SEITEN = {"Handgefertigter Schmuck": ("schmuck.html", "Schmuck"), "Design aus Beton": ("beton.html", "Beton")}
 URL = os.environ.get("SEITEN_URL", "").rstrip("/")
 
 
@@ -118,10 +120,12 @@ def leine(werke, klasse):
 <ul>{''.join(stuecke)}</ul></div>"""
 
 
-def seite(titel, inhalt, s, kopf="", skript=""):
+def seite(titel, inhalt, s, kopf="", skript="", datei="", kontakt="./#kontakt"):
     vorlage = (WURZEL / "vorlage" / "seite.html").read_text("utf-8")
     for k, v in {
         "TITEL": e(titel), "NAME": e(s["name"]), "KOPF": kopf, "INHALT": inhalt, "SKRIPT": skript,
+        "KONTAKT": kontakt,
+        "UNTERSEITEN": "".join(f'<a href="{d}"{" aria-current=page" if d == datei else ""}>{e(n)}</a>' for d, n in SEITEN.values()),
         "SAISON": json.dumps([s.get("saison") or "automatisch", s.get("saison_von") or "11-15", s.get("saison_bis") or "01-06"]).replace("<", "\\u003c"),
         "IMPRESSUM": '<a href="impressum.html">Impressum</a>' if (s.get("impressum") or "").strip() else "",
     }.items():
@@ -149,46 +153,25 @@ def datenschutz(s, mail):
 <p>Du kannst jederzeit erfahren, welche Daten ich von dir habe, und sie berichtigen oder löschen lassen. Schreib dazu an <a href="mailto:{mail}">{mail}</a>. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren.</p></article>"""
 
 
-def main():
-    shutil.rmtree(ZIEL, ignore_errors=True)
-    (ZIEL / "fotos").mkdir(parents=True)
-    s = json.loads((WURZEL / "inhalt" / "einstellungen.json").read_text("utf-8"))
-    mail = verschleiert(s["email"])
-    werke = werke_lesen()
-    nummeriert = list(enumerate(werke))
-    xmas = [(n, w) for n, w in nummeriert if w.get("weihnachtlich")][:5]
-    sonst = [(n, w) for n, w in nummeriert if not w.get("weihnachtlich")][:5]
-
-    vorhanden = [b for b in BEREICHE if any(w["bereich"] == b for w in werke)]
-    knopf = '<button type="button" data-filter="{0}" aria-pressed="{2}">{1}</button>'
-    filter_ = knopf.format("", "Alle", "true") + "".join(knopf.format(e(b), e(b), "false") for b in vorhanden)
-    if any(w.get("weihnachtlich") for w in werke):
-        filter_ += '<button type="button" data-filter="*xmas" aria-pressed="false" class="nur-sonst">Weihnachten</button>'
-
-    texte = "".join(f'<p class="bereichstext" data-text="{e(t.get("bereich"))}" hidden>{e(t["text"])}</p>' for t in s.get("bereich_texte") or [] if t.get("text"))
-
-    name_html = e(s["name"]).replace(" &amp; ", ' <span class="und">&amp;</span> ')
+def daten_skript(werke):
     daten = [{"t": w["titel"], "a": angaben(w), "f": [[f["gross"], f["srcset"], f["w"], f["h"]] for f in w["fotos"]]} for w in werke]
+    return f'<script id="daten" type="application/json">{json.dumps(daten, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n<script src="seite.js" defer></script>'
+
+
+def kopfdaten(s, titel, text, datei="", foto=None):
+    kopf = f'<meta name="description" content="{e(text)}">\n<meta property="og:title" content="{e(titel)}">\n<meta property="og:description" content="{e(text)}">'
+    if URL:
+        kopf += f'\n<meta property="og:url" content="{e(URL)}/{datei}">'
+        if foto:
+            kopf += f'\n<meta property="og:image" content="{e(URL)}/{foto["teilen"]}">'
+    return kopf
+
+
+def kontakt_und_ansicht(s, mail, werke, satz):
     schluessel = (s.get("formular_schluessel") or "").strip()
-    auftrag = f'<p class="auftrag">{e(s["auftrag"])} <a href="#kontakt">Wunsch schicken</a></p>' if (s.get("auftrag") or "").strip() else ""
-    inhalt = f"""<section class="auftakt">
-<h1>{name_html}</h1>
-<p>{e(s.get('leitsatz'))}</p>
-{auftrag}
-{leine(xmas or sonst, 'nur-xmas')}
-{leine(sonst or xmas, 'nur-sonst')}
-</section>
-<section id="galerie" aria-labelledby="g">
-<h2 id="g">Galerie</h2>
-<div class="filter" role="group" aria-label="Bereich auswählen">{filter_}</div>
-{texte}
-<ul class="werke">
-{''.join(karte(w, n) for n, w in nummeriert)}
-</ul>
-</section>
-<section id="kontakt" aria-labelledby="k">
+    return f"""<section id="kontakt" aria-labelledby="k">
 <div><h2 id="k">Schreib mir</h2>
-<p>Dir gefällt ein Stück, oder du wünschst dir ein eigenes Motiv aus Drahtpapier? Ich freue mich über deine Nachricht.</p>
+<p>{satz}</p>
 <p><a class="mail" href="mailto:{mail}">{mail}</a></p></div>
 <form action="mailto:{mail}" method="post" enctype="text/plain" data-schluessel="{e(schluessel)}">
 <label>Dein Name<input name="name" autocomplete="name" required></label>
@@ -208,14 +191,67 @@ def main():
 <img alt=""><button type="button" class="weiter" aria-label="Nächstes Bild">›</button>
 <div class="legende"><div><h3></h3><p></p></div><button type="button" class="fragen">Zu diesem Stück schreiben</button></div>
 </dialog>"""
-    kopf = f'<meta name="description" content="{e(s.get("leitsatz"))} Kunsthandwerk aus Drahtpapier, Geschenkumschläge, Wichtel und mehr.">'
-    if werke:
-        kopf += f'\n<meta property="og:title" content="{e(s["name"])}">\n<meta property="og:description" content="{e(s.get("leitsatz"))}">'
-        if URL:
-            kopf += f'\n<meta property="og:url" content="{e(URL)}/">\n<meta property="og:image" content="{e(URL)}/{(sonst or xmas)[0][1]["fotos"][0]["teilen"]}">'
-    skript = f'<script id="daten" type="application/json">{json.dumps(daten, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>\n<script src="seite.js" defer></script>'
 
-    (ZIEL / "index.html").write_text(seite(s["name"], inhalt, s, kopf, skript), "utf-8")
+
+def bereichsseite(s, mail, bereich, werke):
+    """Eigene Seite für einen Bereich, auch solange es noch keine Fotos gibt."""
+    datei, _ = SEITEN[bereich]
+    text = next((t["text"] for t in s.get("bereich_texte") or [] if t.get("bereich") == bereich and t.get("text")), "")
+    if werke:
+        liste = '<ul class="werke">\n' + "".join(karte(w, n) for n, w in enumerate(werke)) + "\n</ul>"
+    else:
+        liste = '<p class="bald">Hier zeige ich bald die ersten Stücke. Wenn du jetzt schon neugierig bist, <a href="#kontakt">schreib mir</a>.</p>'
+    inhalt = f"""<section class="bereich">
+<h1>{e(bereich)}</h1>
+{f'<p class="bereichstext">{e(text)}</p>' if text else ''}
+{liste}
+</section>
+{kontakt_und_ansicht(s, mail, werke, "Dir gefällt ein Stück, oder du hast eine Frage? Ich freue mich über deine Nachricht.")}"""
+    kopf = kopfdaten(s, bereich, text or f"{bereich} von {s['name']}. {s.get('leitsatz') or ''}", datei, werke[0]["fotos"][0] if werke else None)
+    (ZIEL / datei).write_text(seite(f"{bereich} – {s['name']}", inhalt, s, kopf, daten_skript(werke), datei, "#kontakt"), "utf-8")
+
+
+def main():
+    shutil.rmtree(ZIEL, ignore_errors=True)
+    (ZIEL / "fotos").mkdir(parents=True)
+    s = json.loads((WURZEL / "inhalt" / "einstellungen.json").read_text("utf-8"))
+    mail = verschleiert(s["email"])
+    werke = werke_lesen()
+    nummeriert = list(enumerate(werke))
+    xmas = [(n, w) for n, w in nummeriert if w.get("weihnachtlich")][:5]
+    sonst = [(n, w) for n, w in nummeriert if not w.get("weihnachtlich")][:5]
+
+    vorhanden = [b for b in BEREICHE if any(w["bereich"] == b for w in werke)]
+    knopf = '<button type="button" data-filter="{0}" aria-pressed="{2}">{1}</button>'
+    filter_ = knopf.format("", "Alle", "true") + "".join(knopf.format(e(b), e(b), "false") for b in vorhanden)
+    if any(w.get("weihnachtlich") for w in werke):
+        filter_ += '<button type="button" data-filter="*xmas" aria-pressed="false" class="nur-sonst">Weihnachten</button>'
+
+    texte = "".join(f'<p class="bereichstext" data-text="{e(t.get("bereich"))}" hidden>{e(t["text"])}</p>' for t in s.get("bereich_texte") or [] if t.get("text"))
+
+    name_html = e(s["name"]).replace(" &amp; ", ' <span class="und">&amp;</span> ')
+    auftrag = f'<p class="auftrag">{e(s["auftrag"])} <a href="#kontakt">Wunsch schicken</a></p>' if (s.get("auftrag") or "").strip() else ""
+    inhalt = f"""<section class="auftakt">
+<h1>{name_html}</h1>
+<p>{e(s.get('leitsatz'))}</p>
+{auftrag}
+{leine(xmas or sonst, 'nur-xmas')}
+{leine(sonst or xmas, 'nur-sonst')}
+</section>
+<section id="galerie" aria-labelledby="g">
+<h2 id="g">Galerie</h2>
+<div class="filter" role="group" aria-label="Bereich auswählen">{filter_}</div>
+{texte}
+<ul class="werke">
+{''.join(karte(w, n) for n, w in nummeriert)}
+</ul>
+</section>
+{kontakt_und_ansicht(s, mail, werke, "Dir gefällt ein Stück, oder du wünschst dir ein eigenes Motiv aus Drahtpapier? Ich freue mich über deine Nachricht.")}"""
+    kopf = kopfdaten(s, s["name"], f"{s.get('leitsatz') or ''} Kunsthandwerk aus Drahtpapier, Geschenkumschläge, Wichtel und mehr.", foto=(sonst or xmas)[0][1]["fotos"][0] if werke else None)
+
+    (ZIEL / "index.html").write_text(seite(s["name"], inhalt, s, kopf, daten_skript(werke)), "utf-8")
+    for bereich in SEITEN:
+        bereichsseite(s, mail, bereich, [w for w in werke if w["bereich"] == bereich])
     (ZIEL / "datenschutz.html").write_text(seite("Datenschutz", datenschutz(s, mail), s), "utf-8")
     if (s.get("impressum") or "").strip():
         (ZIEL / "impressum.html").write_text(seite("Impressum", f'<article class="text"><h1>Impressum</h1>{absaetze(s["impressum"])}<p>E-Mail: <a href="mailto:{mail}">{mail}</a></p></article>', s), "utf-8")

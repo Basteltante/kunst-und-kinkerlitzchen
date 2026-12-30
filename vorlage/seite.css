@@ -47,7 +47,7 @@ body:has(.auftakt) .marke{display:none}
 .auftrag a{white-space:nowrap;font-weight:700;color:var(--knopf)}
 
 /* Die Leine: --d ist der Durchhang, --f sein Anteil an der Stelle des Fotos */
-.leine{--d:clamp(38px,6vw,84px);position:relative;margin-top:clamp(1.6rem,4vw,3rem)}
+.leine{--d:clamp(38px,6vw,84px);overflow-x:clip;position:relative;margin-top:clamp(1.6rem,4vw,3rem)}
 .leine svg{position:absolute;inset:0 0 auto;width:100%;height:var(--d);overflow:visible}
 .leine path{fill:none;vector-effect:non-scaling-stroke;stroke-width:5}
 .s1{stroke:var(--schnur)}
@@ -65,6 +65,12 @@ body:has(.auftakt) .marke{display:none}
 .leine a::after{content:"";position:absolute;top:-6px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--schnur)}
 .xmas .leine a::after{background:#c5323a}
 .leine img{display:block;width:100%;height:auto;background:var(--flaeche);border:6px solid #fff;box-shadow:0 10px 24px #0b1f1833}
+
+nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.bereich{padding:clamp(1rem,4vw,3rem) var(--rand) 0}
+.bereich h1{font-size:clamp(2.4rem,7vw,4.8rem);margin-bottom:1.6rem}
+.bereich .bereichstext{margin-top:0}
+.bald{max-width:34em;font-size:1.3rem}
 
 section{scroll-margin-top:1rem}
 #galerie{padding:clamp(3.5rem,8vw,6.5rem) var(--rand) 0}

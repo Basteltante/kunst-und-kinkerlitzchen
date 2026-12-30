@@ -42,7 +42,7 @@ content:
         required: true
         default: Drahtpapier
         options:
-          values: [Drahtpapier, Geschenkumschläge, Wichtel, Fensterdeko, Kerzen, Filz, Und mehr]
+          values: [Drahtpapier, Geschenkumschläge, Wichtel, Fensterdeko, Kerzen, Filz, Handgefertigter Schmuck, Design aus Beton, Und mehr]
       - name: groesse
         label: Größe
         description: 'Zum Beispiel: 18 cm hoch. Leer lassen, wenn nichts dastehen soll.'
@@ -97,7 +97,7 @@ content:
             type: select
             required: true
             options:
-              values: [Drahtpapier, Geschenkumschläge, Wichtel, Fensterdeko, Kerzen, Filz, Und mehr]
+              values: [Drahtpapier, Geschenkumschläge, Wichtel, Fensterdeko, Kerzen, Filz, Handgefertigter Schmuck, Design aus Beton, Und mehr]
           - name: text
             label: Text
             type: text

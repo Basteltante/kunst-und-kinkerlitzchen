@@ -23,7 +23,8 @@
     $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', x === b));
     filtern(b.dataset.filter);
   }));
-  filtern('');
+  // Bereichsseiten haben keine Filterknöpfe und zeigen immer alles
+  if ($('[data-filter]')) filtern('');
 
   // Großansicht
   const dialog = $('#gross');
