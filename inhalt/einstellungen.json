@@ -16,6 +16,14 @@
     {
       "bereich": "Drahtpapier",
       "text": "Die Stücke aus Drahtpapier sind in der Regel etwa 20 cm hoch."
+    },
+    {
+      "bereich": "Handgefertigter Schmuck",
+      "text": "Mein Schmuck entsteht aus Glasperlen, die ich verwebe, häkle oder knüpfe."
+    },
+    {
+      "bereich": "Design aus Beton",
+      "text": "Meine Stücke aus Beton sind entweder in Formen gegossen oder frei von Hand geformt."
     }
   ]
 }
