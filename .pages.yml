@@ -86,6 +86,10 @@ content:
         label: Öffentliche E-Mail-Adresse
         type: string
         required: true
+      - name: foto_hinweis
+        label: Hinweis zu den Fotos
+        description: Steht unter der Überschrift „Galerie“. Leer lassen, wenn kein Hinweis dastehen soll.
+        type: text
       - name: bereich_texte
         label: Texte zu den Bereichen
         description: Stehen unter den Knöpfen, wenn ein Bereich ausgewählt ist.

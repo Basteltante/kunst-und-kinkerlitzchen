@@ -78,6 +78,8 @@ h2{font-size:clamp(2.1rem,5vw,3.4rem)}
 
 .bald{max-width:34em;font-size:1.2rem}
 
+.fotohinweis{margin-top:.7rem;max-width:42em;color:var(--leise)}
+
 /* Reihen gleicher Höhe, ohne die Fotos zu beschneiden */
 .werke{--h:290px;display:flex;flex-wrap:wrap;gap:2rem 1.25rem}
 .werke::after{content:"";flex:1e5 0 0}

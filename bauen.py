@@ -167,6 +167,7 @@ def main():
     if any(w.get("weihnachtlich") for w in werke):
         filter_ += '<button type="button" data-filter="*xmas" aria-pressed="false" class="nur-sonst">Weihnachten</button>'
 
+    foto_hinweis = f'<p class="fotohinweis">{e(s["foto_hinweis"])}</p>' if (s.get("foto_hinweis") or "").strip() else ""
     texte = "".join(f'<p class="bereichstext" data-text="{e(t.get("bereich"))}" hidden>{e(t["text"])}</p>' for t in s.get("bereich_texte") or [] if t.get("text"))
 
     name_html = e(s["name"]).replace(" &amp; ", ' <span class="und">&amp;</span> ')
@@ -182,6 +183,7 @@ def main():
 </section>
 <section id="galerie" aria-labelledby="g">
 <h2 id="g">Galerie</h2>
+{foto_hinweis}
 <div class="filter" role="group" aria-label="Bereich auswählen">{filter_}</div>
 {texte}
 <p class="bald" hidden>Hier zeige ich bald die ersten Stücke. Wenn du jetzt schon neugierig bist, <a href="#kontakt">schreib mir</a>.</p>
