@@ -9,7 +9,6 @@ Website: https://basteltante.github.io/kunst-und-kinkerlitzchen/
    - Neues Stück: **Neues Werk**, Titel und Foto eintragen, Bereich wählen, speichern.
    - Foto tauschen: Stück öffnen, altes Foto entfernen, neues hochladen, speichern.
    - Verstecken: **Auf der Seite sichtbar** ausschalten.
-   - Schmuck und Beton: Bereich „Handgefertigter Schmuck“ oder „Design aus Beton“ wählen, dann erscheint das Stück auf der eigenen Seite und in der Galerie.
 3. Nach ein paar Minuten ist die Änderung online.
 
 Tipp: Handyfotos können den Aufnahmeort enthalten. Die Website entfernt ihn, das Originalfoto liegt aber öffentlich in diesem Repository. Schalte beim Auswählen des Fotos unter „Optionen“ den Standort aus oder nimm Fotos, die über WhatsApp verschickt wurden.

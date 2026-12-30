@@ -66,12 +66,6 @@ body:has(.auftakt) .marke{display:none}
 .xmas .leine a::after{background:#c5323a}
 .leine img{display:block;width:100%;height:auto;background:var(--flaeche);border:6px solid #fff;box-shadow:0 10px 24px #0b1f1833}
 
-nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
-.bereich{padding:clamp(1rem,4vw,3rem) var(--rand) 0}
-.bereich h1{font-size:clamp(2.4rem,7vw,4.8rem);margin-bottom:1.6rem}
-.bereich .bereichstext{margin-top:0}
-.bald{max-width:34em;font-size:1.3rem}
-
 section{scroll-margin-top:1rem}
 #galerie{padding:clamp(3.5rem,8vw,6.5rem) var(--rand) 0}
 h2{font-size:clamp(2.1rem,5vw,3.4rem)}
@@ -81,6 +75,8 @@ h2{font-size:clamp(2.1rem,5vw,3.4rem)}
 .filter [aria-pressed=true]{background:var(--knopf);border-color:var(--knopf);color:var(--auf-knopf);font-weight:700}
 
 .bereichstext{max-width:42em;margin:-.6rem 0 1.8rem;font-size:1.2rem}
+
+.bald{max-width:34em;font-size:1.2rem}
 
 /* Reihen gleicher Höhe, ohne die Fotos zu beschneiden */
 .werke{--h:290px;display:flex;flex-wrap:wrap;gap:2rem 1.25rem}

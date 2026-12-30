@@ -16,15 +16,15 @@
       k.hidden = wert === '' ? xmas && !saison : wert === '*xmas' ? !xmas : k.dataset.bereich !== wert;
     }
     $$('.bereichstext').forEach(t => { t.hidden = t.dataset.text !== wert; });
+    $('.bald').hidden = wert === '' || karten.some(k => !k.hidden);
     // Gibt es gerade nur Weihnachtliches, bleibt es sichtbar
-    if (karten.every(k => k.hidden)) karten.forEach(k => { k.hidden = false; });
+    if (wert === '' && karten.every(k => k.hidden)) karten.forEach(k => { k.hidden = false; });
   }
   $$('[data-filter]').forEach(b => b.addEventListener('click', () => {
     $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', x === b));
     filtern(b.dataset.filter);
   }));
-  // Bereichsseiten haben keine Filterknöpfe und zeigen immer alles
-  if ($('[data-filter]')) filtern('');
+  filtern('');
 
   // Großansicht
   const dialog = $('#gross');
