@@ -2,6 +2,7 @@
 import json
 import os
 import shutil
+import subprocess
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -32,9 +33,33 @@ def verschleiert(text):
     return "".join(f"&#{ord(z)};" for z in text)
 
 
+def umbenannt():
+    """Umbenannte Fotos aus dem Git-Verlauf: alter Name -> neuer Name."""
+    try:
+        aus = subprocess.run(
+            ["git", "log", "--reverse", "--diff-filter=R", "-M", "--name-status", "--format=", "-z", "--", "bilder"],
+            cwd=WURZEL, capture_output=True, check=True, text=True, encoding="utf-8").stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    teile = [t.strip("\n") for t in aus.split("\0") if t.strip("\n")]
+    return {Path(alt).name: Path(neu).name for _, alt, neu in zip(teile[::3], teile[1::3], teile[2::3])}
+
+
+UMBENANNT = umbenannt()
+
+
+def foto_finden(name):
+    """Findet ein Foto auch dann, wenn es nach dem Eintragen umbenannt wurde."""
+    gesehen = set()
+    while not (WURZEL / "bilder" / name).exists() and name in UMBENANNT and name not in gesehen:
+        gesehen.add(name)
+        name = UMBENANNT[name]
+    return WURZEL / "bilder" / name
+
+
 def foto_bauen(pfad):
     """Legt verkleinerte Fassungen ohne Metadaten (auch ohne Standort) an."""
-    quelle = WURZEL / "bilder" / str(pfad).removeprefix("/").removeprefix("bilder/")
+    quelle = foto_finden(str(pfad).removeprefix("/").removeprefix("bilder/"))
     try:
         with Image.open(quelle) as roh:
             icc = roh.info.get("icc_profile")
